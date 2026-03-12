@@ -1,0 +1,30 @@
+<nav class="sidebar">
+  <div class="sidebar-header">
+    <h1>Trading Dashboard</h1>
+  </div>
+
+  <ul>
+    @for (item of menuItems; track $index) {
+    <li>
+      <a
+        [routerLink]="item.route"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }"
+      >
+        <span class="menu-icon">
+          @if (item.icon === 'chart') {
+          <fa-icon [icon]="faChartLine"></fa-icon>
+          } @else if (item.icon === 'user') {
+          <fa-icon [icon]="faUser"></fa-icon>
+          }
+        </span>
+        <span class="menu-label">{{ item.label }}</span>
+      </a>
+    </li>
+    }
+  </ul>
+
+  <div class="sidebar-footer">
+    <p>&copy; 2024 Trading Dashboard</p>
+  </div>
+</nav>

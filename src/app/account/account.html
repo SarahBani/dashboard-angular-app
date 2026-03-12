@@ -1,0 +1,20 @@
+<div class="account">
+  @if (account$ | async; as account) {
+  <h1>Welcome {{ account.username }}!</h1>
+  <div class="balance-info">
+    <div>
+      <label>Balance:</label>
+      <span>${{ account.balance | number : '1.2-2' }}</span>
+    </div>
+    <div>
+      <label>Share Count:</label>
+      <span>{{ account.shareCount }}</span>
+    </div>
+  </div>
+  } @else {
+  <div class="loader">
+    <p>Loading account information...</p>
+    <div class="spinner"></div>
+  </div>
+  }
+</div>

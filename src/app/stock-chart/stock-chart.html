@@ -1,0 +1,39 @@
+<div class="stock">
+  @if (stock$ | async; as stock) {
+  <div class="stock-header">
+    <div class="header-left">
+      <img [src]="'/stocks/' + stock.logo" [alt]="stock.name + ' logo'" class="logo-img" />
+      <div class="stock-info">
+        <h2>{{ stock.name }}</h2>
+        <div>
+          <label>NASDAQ:</label>
+          <span>{{ stock.symbol }}</span>
+        </div>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="price-info">
+        <span class="current-price">{{ stock.price | number : '1.2-2' }}</span>
+        <span class="currency">{{ stock.currency }}</span>
+        <span
+          class="price-change"
+          [class.positive]="stock.changedPrice > 0"
+          [class.negative]="stock.changedPrice < 0"
+        >
+          {{ stock.changedPrice > 0 ? '+' : '' }}{{ stock.changedPrice | number : '1.2-2' }} ↑({{
+            stock.changedPricePercentage | number : '1.2-2'
+          }}%)
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <img src="/chart.png" alt="{{ stock.name }} chart" class="chart-image" />
+
+  } @else {
+  <div class="loader">
+    <p>Loading stock information...</p>
+    <div class="spinner"></div>
+  </div>
+  }
+</div>

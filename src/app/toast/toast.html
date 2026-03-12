@@ -1,0 +1,8 @@
+@if (error() || info() ) {
+<div class="toast" [class.error]="error()" [class.info]="info()">
+  <div class="toast-content">
+    <span class="toast-message">{{ error() ?? info() }}</span>
+    <button class="toast-close" (click)="dismiss()">&times;</button>
+  </div>
+</div>
+}

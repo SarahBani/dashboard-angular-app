@@ -1,0 +1,33 @@
+@if (stock$ | async; as stock) {
+<div class="order">
+  <div>
+    <label>Count:</label>
+    <input
+      type="number"
+      [(ngModel)]="orderCount"
+      min="0"
+      step="1"
+      pattern="[0-9]*"
+      (keydown)="preventInvalidChars($event)"
+      (paste)="validateCount($event)"
+      (input)="validateCount($event)"
+      [disabled]="!!(isValidatingOrder() || isSendingOrder())"
+    />
+  </div>
+  <div>
+    <label>Total:</label>
+    <span>{{ orderPrice() | number : '1.2-2' }} {{ stock.currency }}</span>
+  </div>
+  <button (click)="validateOrder()" [disabled]="!orderCount() || isValidatingOrder()">
+    @if (isValidatingOrder()) {
+    <span class="button-spinner"></span>
+    } Validate
+  </button>
+  <button (click)="sendOrder()" [disabled]="!isOrderValid() || isSendingOrder()">
+    @if (isSendingOrder()) {
+    <span class="button-spinner"></span>
+    } Order
+  </button>
+</div>
+
+}

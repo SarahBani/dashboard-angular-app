@@ -1,0 +1,45 @@
+.account {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 32px;
+  border: 1px solid #d6d5d8;
+  border-radius: 4px;
+  padding: 24px;
+}
+
+h1 {
+  font-size: 24px;
+  font-weight: 500;
+  margin: 0 0 16px 0;
+  color: #333;
+}
+
+.balance-info {
+  font-size: 14px;
+
+  > div {
+    display: flex;
+    gap: 16px;
+
+    label {
+      color: #666;
+      margin-bottom: 4px;
+    }
+
+    span {
+      font-weight: 600;
+      color: #333;
+    }
+  }
+}
+
+.loader {
+  width: 100%;
+
+  p {
+    color: #666;
+    align-items: center;
+    justify-content: center;
+  }
+}
